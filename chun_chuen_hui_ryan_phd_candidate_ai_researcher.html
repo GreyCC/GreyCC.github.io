@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chun-Chuen Hui (Ryan) — PhD Candidate &amp; AI Researcher</title>
+  <meta name="description" content="Academic homepage of Chun-Chuen Hui (Ryan), PhD Candidate at The Hong Kong Polytechnic University and Research Assistant at Saint Francis University. Research in Domain Transfer in Latent Space (DTLS), Generative Modeling, Image Super-Resolution, and Efficient Vision-Language Models." />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    h1, h2, h3, .font-mono-head {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    /* Subtle architectural dot grid for hero backdrop */
+    .hero-grid {
+      background-image: radial-gradient(rgba(24, 24, 27, 0.14) 1px, transparent 1px);
+      background-size: 20px 20px;
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0) 100%);
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0) 100%);
+    }
+    .dark .hero-grid {
+      background-image: radial-gradient(rgba(244, 244, 245, 0.14) 1px, transparent 1px);
+    }
+
+    /* Crisp Minimalist Mono card with subtle offset shadow & hover lift */
+    .mono-card {
+      background: #ffffff;
+      border: 1px solid #18181b;
+      border-radius: 0.375rem;
+      box-shadow: 3px 3px 0px #18181b;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    .mono-card-interactive:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0px #18181b;
+    }
+    .dark .mono-card {
+      background: #111113;
+      border: 1px solid #52525b;
+      box-shadow: 3px 3px 0px #3f3f46;
+    }
+    .dark .mono-card-interactive:hover {
+      box-shadow: 4px 4px 0px #71717a;
+      border-color: #a1a1aa;
+    }
+
+    .mono-btn {
+      border: 1px solid #18181b;
+      border-radius: 0.375rem;
+      font-family: 'JetBrains Mono', monospace;
+      transition: transform 0.12s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+    .dark .mono-btn {
+      border-color: #52525b;
+    }
+    .mono-btn:active {
+      transform: translate(1px, 1px);
+    }
+
+    .pub-row {
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      .hero-grid { display: none !important; }
+      .mono-card { box-shadow: none !important; border-color: #d4d4d8 !important; }
+      body { background: #ffffff !important; color: #09090b !important; }
+    }
+  </style>
+</head>
+<body class="bg-white text-zinc-950 dark:bg-zinc-950 dark:text-zinc-100 transition-colors duration-200 antialiased selection:bg-zinc-900 selection:text-white dark:selection:bg-zinc-100 dark:selection:text-zinc-950">
+
+  <!-- Hairline Reading Progress Bar -->
+  <div class="no-print fixed top-0 left-0 right-0 h-[2px] z-50 bg-transparent pointer-events-none">
+    <div id="scrollProgressBar" class="h-full w-0 bg-zinc-950 dark:bg-zinc-100 transition-[width] duration-75"></div>
+  </div>
+
+  <!-- Minimalist Sticky Navigation -->
+  <header class="no-print sticky top-0 z-40 bg-white/90 dark:bg-zinc-950/90 backdrop-blur-md border-b border-zinc-200 dark:border-zinc-800">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-2 font-mono text-xs font-bold tracking-tight text-zinc-950 dark:text-white">
+        <span class="w-6 h-6 rounded bg-zinc-950 dark:bg-zinc-100 text-white dark:text-zinc-950 flex items-center justify-center text-[11px]">CH</span>
+        <span>ryan.hui</span>
+      </a>
+
+      <nav aria-label="Primary Navigation" class="hidden sm:flex items-center gap-5 font-mono text-xs text-zinc-600 dark:text-zinc-400">
+        <a href="#news" class="hover:text-zinc-950 dark:hover:text-white transition-colors">News</a>
+        <a href="#projects" class="hover:text-zinc-950 dark:hover:text-white transition-colors">Selected</a>
+        <a href="#publications" class="hover:text-zinc-950 dark:hover:text-white transition-colors">Publications</a>
+        <a href="#experience" class="hover:text-zinc-950 dark:hover:text-white transition-colors">Experience</a>
+        <a href="#contact" class="hover:text-zinc-950 dark:hover:text-white transition-colors">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-1.5">
+        <button id="printCvBtn" type="button" title="Print or Save as PDF" class="mono-btn px-2.5 py-1 text-[11px] font-semibold bg-white dark:bg-zinc-900 text-zinc-800 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 inline-flex items-center gap-1.5">
+          <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+          <span>PDF</span>
+        </button>
+        <button id="themeToggleBtn" type="button" aria-label="Toggle dark mode" class="mono-btn p-1.5 bg-white dark:bg-zinc-900 text-zinc-800 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800">
+          <i data-lucide="moon" class="w-3.5 h-3.5 block dark:hidden"></i>
+          <i data-lucide="sun" class="w-3.5 h-3.5 hidden dark:block"></i>
+        </button>
+        <button id="mobileMenuBtn" type="button" aria-label="Toggle menu" aria-expanded="false" class="sm:hidden mono-btn p-1.5 bg-white dark:bg-zinc-900 text-zinc-800 dark:text-zinc-200">
+          <i data-lucide="menu" class="w-3.5 h-3.5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden sm:hidden border-t border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 px-4 py-2.5 space-y-1 font-mono text-xs">
+      <a href="#news" class="mobile-nav-link block py-1.5 text-zinc-700 dark:text-zinc-300">News</a>
+      <a href="#projects" class="mobile-nav-link block py-1.5 text-zinc-700 dark:text-zinc-300">Selected</a>
+      <a href="#publications" class="mobile-nav-link block py-1.5 text-zinc-700 dark:text-zinc-300">Publications</a>
+      <a href="#experience" class="mobile-nav-link block py-1.5 text-zinc-700 dark:text-zinc-300">Experience</a>
+      <a href="#contact" class="mobile-nav-link block py-1.5 text-zinc-700 dark:text-zinc-300">Contact</a>
+    </div>
+  </header>
+
+  <!-- Subtle Hero Grid Backdrop -->
+  <div class="relative overflow-hidden">
+    <div class="hero-grid absolute inset-x-0 top-0 h-72 pointer-events-none" aria-hidden="true"></div>
+
+    <main id="top" class="relative max-w-3xl mx-auto px-4 sm:px-6 pt-10 sm:pt-14 pb-16 space-y-14">
+
+      <!-- Hero / Identity Header -->
+      <section class="space-y-6 pb-8 border-b-2 border-zinc-950 dark:border-zinc-700">
+        <div class="flex flex-col-reverse sm:flex-row sm:items-start justify-between gap-6">
+          <div class="space-y-3.5">
+            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded border border-zinc-300 dark:border-zinc-700 bg-white/90 dark:bg-zinc-900/90 font-mono text-[11px] text-zinc-700 dark:text-zinc-300">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+              <span>PhD Candidate @ HK PolyU · Research Assistant @ SFU</span>
+            </div>
+
+            <div>
+              <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-950 dark:text-white">
+                Chun-Chuen Hui <span class="text-zinc-500 dark:text-zinc-400 font-medium text-2xl sm:text-3xl">(Ryan)</span>
+              </h1>
+              <p class="font-mono text-xs text-zinc-500 dark:text-zinc-400 mt-1.5">
+                Dept. of Electrical &amp; Electronic Engineering · Hong Kong
+              </p>
+            </div>
+
+            <p class="text-sm sm:text-[15px] text-zinc-700 dark:text-zinc-300 leading-relaxed max-w-xl">
+              AI &amp; Computer Vision researcher focused on <strong class="text-zinc-950 dark:text-white font-semibold">Domain Transfer in Latent Space (DTLS)</strong>, non-denoising generative modeling, image super-resolution, and <strong class="text-zinc-950 dark:text-white font-semibold">Efficient Vision-Language Models</strong> for real-time embodied AI.
+            </p>
+          </div>
+
+          <!-- Geometric Latent-Space Monogram Badge -->
+          <div class="shrink-0 self-start">
+            <div class="relative w-24 h-24 sm:w-28 sm:h-28 rounded-md bg-zinc-950 dark:bg-zinc-100 text-white dark:text-zinc-950 border border-zinc-950 dark:border-zinc-300 shadow-[4px_4px_0px_#a1a1aa] dark:shadow-[4px_4px_0px_#3f3f46] flex items-center justify-center overflow-hidden">
+              <svg class="absolute inset-0 w-full h-full opacity-20" viewBox="0 0 112 112" fill="none" aria-hidden="true">
+                <circle cx="56" cy="56" r="44" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" />
+                <circle cx="56" cy="56" r="28" stroke="currentColor" stroke-width="0.8" />
+                <line x1="0" y1="56" x2="112" y2="56" stroke="currentColor" stroke-width="0.6" />
+                <line x1="56" y1="0" x2="56" y2="112" stroke="currentColor" stroke-width="0.6" />
+              </svg>
+              <span class="relative font-mono text-2xl sm:text-3xl font-bold tracking-tighter">CH</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Crisp Action Links -->
+        <div class="flex flex-wrap items-center gap-2 pt-1">
+          <a href="https://scholar.google.com/citations?user=HdypzzUAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="mono-btn inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold bg-zinc-950 text-white dark:bg-zinc-100 dark:text-zinc-950 hover:opacity-90">
+            <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i>
+            <span>Google Scholar</span>
+          </a>
+          <a href="https://github.com/GreyCC" target="_blank" rel="noopener noreferrer" class="mono-btn inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800">
+            <i data-lucide="github" class="w-3.5 h-3.5"></i>
+            <span>GitHub @GreyCC</span>
+          </a>
+          <a href="https://www.linkedin.com/in/chun-chuen-hui" target="_blank" rel="noopener noreferrer" class="mono-btn inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800">
+            <i data-lucide="linkedin" class="w-3.5 h-3.5"></i>
+            <span>LinkedIn</span>
+          </a>
+          <a href="https://openreview.net/profile?id=~Chun_Chuen_Hui1" target="_blank" rel="noopener noreferrer" class="mono-btn inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800">
+            <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+            <span>OpenReview</span>
+          </a>
+          <button id="copyEmailHeroBtn" type="button" class="mono-btn inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold bg-zinc-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 hover:bg-zinc-200 dark:hover:bg-zinc-700">
+            <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+            <span>ryanhui127@gmail.com</span>
+          </button>
+        </div>
+      </section>
+
+
+      <!-- News & Highlights -->
+      <section id="news" class="scroll-mt-20 space-y-4">
+        <div class="flex items-center gap-2.5 border-b border-zinc-200 dark:border-zinc-800 pb-2">
+          <span class="font-mono text-xs text-zinc-400">01</span>
+          <h2 class="text-base font-bold uppercase tracking-wider">News &amp; Highlights</h2>
+        </div>
+
+        <div class="relative border-l border-zinc-300 dark:border-zinc-700 ml-2 pl-5 space-y-3.5">
+          <div class="relative flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 text-sm">
+            <span class="w-2 h-2 rounded-full bg-zinc-950 dark:bg-zinc-100 absolute -left-[24.5px] top-2"></span>
+            <span class="font-mono text-xs font-bold text-zinc-500 shrink-0 w-16">2026.04</span>
+            <p class="text-zinc-700 dark:text-zinc-300">Co-authored <a href="https://arxiv.org/abs/2604.17669" target="_blank" rel="noopener noreferrer" class="font-medium text-zinc-950 dark:text-white underline decoration-zinc-400 underline-offset-2 hover:decoration-zinc-950">Low Light Image Enhancement Challenge at NTIRE 2026</a> (arXiv:2604.17669, 46 citations).</p>
+          </div>
+          <div class="relative flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 text-sm">
+            <span class="w-2 h-2 rounded-full bg-zinc-400 dark:bg-zinc-600 absolute -left-[24.5px] top-2"></span>
+            <span class="font-mono text-xs font-bold text-zinc-500 shrink-0 w-16">2025.09</span>
+            <p class="text-zinc-700 dark:text-zinc-300">Presented <a href="https://cmsworkshops.com/ICIP2025/view_paper.php?PaperNum=2387" target="_blank" rel="noopener noreferrer" class="font-medium text-zinc-950 dark:text-white underline decoration-zinc-400 underline-offset-2 hover:decoration-zinc-950">Domain Transfer Generative Model for New Face Generation</a> at IEEE ICIP 2025 (Anchorage, USA), featured in <a href="https://www.sfu.edu.hk/en/research/research-highlights/computing-and-information-sciences/image-generative-model-breaking-away-from-denoising-in-diffusion-like-environment/index.html" target="_blank" rel="noopener noreferrer" class="underline decoration-zinc-400 underline-offset-2">SFU Research Highlights</a>.</p>
+          </div>
+          <div class="relative flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 text-sm">
+            <span class="w-2 h-2 rounded-full bg-zinc-400 dark:bg-zinc-600 absolute -left-[24.5px] top-2"></span>
+            <span class="font-mono text-xs font-bold text-zinc-500 shrink-0 w-16">2025.05</span>
+            <p class="text-zinc-700 dark:text-zinc-300">Served as Technical Lead &amp; Proceedings Co-Editor for <strong class="font-medium text-zinc-950 dark:text-white">IEEE Try Engineering on Campus Hong Kong</strong> (2024 &amp; 2025).</p>
+          </div>
+          <div class="relative flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 text-sm">
+            <span class="w-2 h-2 rounded-full bg-zinc-400 dark:bg-zinc-600 absolute -left-[24.5px] top-2"></span>
+            <span class="font-mono text-xs font-bold text-zinc-500 shrink-0 w-16">2024.12</span>
+            <p class="text-zinc-700 dark:text-zinc-300">Published <a href="https://dblp.org/rec/conf/apsipa/DuanSH24" target="_blank" rel="noopener noreferrer" class="font-medium text-zinc-950 dark:text-white underline decoration-zinc-400 underline-offset-2 hover:decoration-zinc-950">Smiling Faces with Domain Transfer in Latent Space</a> at APSIPA ASC 2024 (Macau).</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Selected Projects -->
+      <section id="projects" class="scroll-mt-20 space-y-4">
+        <div class="flex items-baseline justify-between border-b border-zinc-200 dark:border-zinc-800 pb-2">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-xs text-zinc-400">02</span>
+            <h2 class="text-base font-bold uppercase tracking-wider">Selected Papers &amp; Projects</h2>
+          </div>
+          <a href="https://github.com/GreyCC?tab=repositories" target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-zinc-500 hover:text-zinc-950 dark:hover:text-white underline underline-offset-2">All Repos &nearr;</a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <article class="mono-card mono-card-interactive p-5 flex flex-col justify-between gap-3.5">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between text-[11px] font-mono text-zinc-500">
+                <span class="px-1.5 py-0.5 border border-zinc-300 dark:border-zinc-700 rounded">PyTorch · Open Source</span>
+                <span>2023–2025</span>
+              </div>
+              <h3 class="text-sm font-bold">Domain Transfer in Latent Space (DTLS)</h3>
+              <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                Non-denoising generative and super-resolution framework mapping statistical properties between neighboring latent domains. Extended to face generation (ICIP 2025), smiling faces (APSIPA 2024), and inpainting.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-3 pt-2.5 border-t border-zinc-200 dark:border-zinc-800 font-mono text-xs">
+              <a href="https://github.com/GreyCC/DTLS" target="_blank" rel="noopener noreferrer" class="font-semibold underline underline-offset-2 hover:opacity-70">[GitHub]</a>
+              <a href="https://arxiv.org/abs/2311.02358" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:opacity-70">[arXiv]</a>
+              <a href="https://www.sfu.edu.hk/en/research/research-highlights/computing-and-information-sciences/image-generative-model-breaking-away-from-denoising-in-diffusion-like-environment/index.html" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:opacity-70">[SFU Highlight]</a>
+            </div>
+          </article>
+
+          <article class="mono-card mono-card-interactive p-5 flex flex-col justify-between gap-3.5">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between text-[11px] font-mono text-zinc-500">
+                <span class="px-1.5 py-0.5 border border-zinc-300 dark:border-zinc-700 rounded">Diffusion · Composition</span>
+                <span>2023–2025</span>
+              </div>
+              <h3 class="text-sm font-bold">Intelligent Painter</h3>
+              <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                Hybrid diffusion architecture generating coherent artworks from arbitrary object inputs via adaptive masking, self-referencing with resampling, and a reverse projection network.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-3 pt-2.5 border-t border-zinc-200 dark:border-zinc-800 font-mono text-xs">
+              <a href="https://openreview.net/profile?id=~Chun_Chuen_Hui1" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:opacity-70">[OpenReview · DSP 2023]</a>
+            </div>
+          </article>
+
+          <article class="mono-card mono-card-interactive p-5 flex flex-col justify-between gap-3.5">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between text-[11px] font-mono text-zinc-500">
+                <span class="px-1.5 py-0.5 border border-zinc-300 dark:border-zinc-700 rounded">Vision · Attention</span>
+                <span>2022</span>
+              </div>
+              <h3 class="text-sm font-bold">Quality Photo Sketching</h3>
+              <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                Residual heatmap network using elementwise multiplicative connections to mimic human visual attention, preserving fine edge clarity and texture details over CNN and GAN baselines.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-3 pt-2.5 border-t border-zinc-200 dark:border-zinc-800 font-mono text-xs">
+              <a href="https://www.researchgate.net/publication/366448016_Quality_Photo_Sketch_with_Improved_Deep_Learning_Structure" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:opacity-70">[IEEE TENCON 2022]</a>
+            </div>
+          </article>
+
+          <article class="mono-card mono-card-interactive p-5 flex flex-col justify-between gap-3.5">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between text-[11px] font-mono text-zinc-500">
+                <span class="px-1.5 py-0.5 border border-zinc-300 dark:border-zinc-700 rounded">Multimodal · Real-Time GUI</span>
+                <span>2022–2023</span>
+              </div>
+              <h3 class="text-sm font-bold">Automatic Football Commentary System</h3>
+              <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                Interactive real-time GUI integrating object detection, mixed spatial-temporal attention, NLP, and speech synthesis. Led system integration and reduced pipeline latency by 30%.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-3 pt-2.5 border-t border-zinc-200 dark:border-zinc-800 font-mono text-xs">
+              <a href="https://www.spiedigitallibrary.org/conference-proceedings-of-spie/12592/125920H/On-the-completion-of-automatic-football-game-commentary-system-with/10.1117/12.2668398.full" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:opacity-70">[SPIE IWAIT 2023]</a>
+              <a href="https://arxiv.org/abs/2210.02365" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:opacity-70">[SoccerNet 2022]</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Publications -->
+      <section id="publications" class="scroll-mt-20 space-y-4">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-zinc-200 dark:border-zinc-800 pb-2">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-xs text-zinc-400">03</span>
+            <h2 class="text-base font-bold uppercase tracking-wider">All Publications</h2>
+            <span id="pubCountBadge" class="font-mono text-[11px] px-2 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">10</span>
+          </div>
+          <span class="font-mono text-xs text-zinc-500">Selected &amp; Indexed Works</span>
+        </div>
+
+        <!-- Search & Filter Controls -->
+        <div class="no-print flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center justify-between">
+          <div class="relative flex-1">
+            <i data-lucide="search" class="w-3.5 h-3.5 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input id="pubSearchInput" type="search" placeholder="Search title, venue, co-author, or year..." class="w-full pl-8 pr-3 py-1.5 rounded border border-zinc-900 dark:border-zinc-600 bg-white dark:bg-zinc-900 text-xs font-mono text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-zinc-400" />
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5" id="pubFilterGroup" role="group" aria-label="Filter publications">
+            <button type="button" data-filter="all" class="pub-filter-btn mono-btn px-2.5 py-1 text-[11px] font-semibold bg-zinc-950 text-white dark:bg-zinc-100 dark:text-zinc-950">All</button>
+            <button type="button" data-filter="first-author" class="pub-filter-btn mono-btn px-2.5 py-1 text-[11px] font-semibold bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800">1st Author</button>
+            <button type="button" data-filter="generative" class="pub-filter-btn mono-btn px-2.5 py-1 text-[11px] font-semibold bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800">DTLS / Gen</button>
+            <button type="button" data-filter="vision" class="pub-filter-btn mono-btn px-2.5 py-1 text-[11px] font-semibold bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800">Vision</button>
+            <button type="button" data-filter="sports" class="pub-filter-btn mono-btn px-2.5 py-1 text-[11px] font-semibold bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800">Sports AI</button>
+            <select id="pubSortSelect" aria-label="Sort publications" class="mono-btn px-2 py-1 text-[11px] bg-white dark:bg-zinc-900 text-zinc-800 dark:text-zinc-200">
+              <option value="year-desc">Newest</option>
+              <option value="citations-desc">Most Cited</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="publicationsList" class="divide-y divide-zinc-200 dark:divide-zinc-800 border-t border-zinc-200 dark:border-zinc-800"></div>
+      </section>
+
+      <!-- Experience & Education -->
+      <section id="experience" class="scroll-mt-20 space-y-5">
+        <div class="flex items-center gap-2.5 border-b border-zinc-200 dark:border-zinc-800 pb-2">
+          <span class="font-mono text-xs text-zinc-400">04</span>
+          <h2 class="text-base font-bold uppercase tracking-wider">Experience &amp; Education</h2>
+        </div>
+
+        <div class="space-y-5">
+          <div class="pl-4 border-l-2 border-zinc-950 dark:border-zinc-200 space-y-1">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="text-sm font-bold">PhD Candidate, Electrical &amp; Electronic Engineering</h3>
+              <span class="font-mono text-xs px-2 py-0.5 rounded bg-zinc-950 text-white dark:bg-zinc-100 dark:text-zinc-950 font-semibold">Current</span>
+            </div>
+            <p class="text-xs font-semibold text-zinc-700 dark:text-zinc-300">The Hong Kong Polytechnic University (HK PolyU)</p>
+            <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">Researching generative modeling, image processing, deep learning, and efficient vision-language models for embodied AI.</p>
+          </div>
+
+          <div class="pl-4 border-l-2 border-zinc-400 dark:border-zinc-600 space-y-1">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="text-sm font-bold">Research Assistant</h3>
+              <span class="font-mono text-xs text-zinc-500">2021 – Present</span>
+            </div>
+            <p class="text-xs font-semibold text-zinc-700 dark:text-zinc-300">Saint Francis University (formerly Caritas Institute of Higher Education), Hong Kong</p>
+            <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">Led deep learning research on DTLS, face generation, super-resolution, and intelligent painting. Served as Technical Lead for IEEE Try Engineering on Campus Hong Kong (2024 &amp; 2025) and maintained team research codebases.</p>
+          </div>
+
+          <div class="pl-4 border-l-2 border-zinc-300 dark:border-zinc-700 space-y-1">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="text-sm font-bold">MPhil in Electronic &amp; Information Engineering (Robotics &amp; AI)</h3>
+              <span class="font-mono text-xs text-zinc-500">2022 – 2025</span>
+            </div>
+            <p class="text-xs font-semibold text-zinc-700 dark:text-zinc-300">The Hong Kong Polytechnic University</p>
+            <p class="text-xs text-zinc-600 dark:text-zinc-400">Supervisors: Prof. Wan-Chi Siu (Life-FIEEE) &amp; Dr. Ngai-Fong Law (SrMIEEE)</p>
+          </div>
+
+          <div class="pl-4 border-l-2 border-zinc-200 dark:border-zinc-800 space-y-1">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="text-sm font-bold">BEng (Hons) in Electronic &amp; Information Engineering</h3>
+              <span class="font-mono text-xs text-zinc-500">2017 – 2021</span>
+            </div>
+            <p class="text-xs font-semibold text-zinc-700 dark:text-zinc-300">The Hong Kong Polytechnic University</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Skills & Conferences Grid -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="mono-card p-5 space-y-3">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-zinc-500">Technical Stack</h2>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2 py-0.5 text-xs font-mono border border-zinc-900 dark:border-zinc-600 rounded bg-zinc-950 text-white dark:bg-zinc-100 dark:text-zinc-950">PyTorch</span>
+            <span class="px-2 py-0.5 text-xs font-mono border border-zinc-300 dark:border-zinc-700 rounded">Python</span>
+            <span class="px-2 py-0.5 text-xs font-mono border border-zinc-300 dark:border-zinc-700 rounded">TensorFlow</span>
+            <span class="px-2 py-0.5 text-xs font-mono border border-zinc-300 dark:border-zinc-700 rounded">OpenCV</span>
+            <span class="px-2 py-0.5 text-xs font-mono border border-zinc-300 dark:border-zinc-700 rounded">Scikit-Learn</span>
+            <span class="px-2 py-0.5 text-xs font-mono border border-zinc-300 dark:border-zinc-700 rounded">NumPy &amp; Pandas</span>
+            <span class="px-2 py-0.5 text-xs font-mono border border-zinc-300 dark:border-zinc-700 rounded">Weights &amp; Biases</span>
+            <span class="px-2 py-0.5 text-xs font-mono border border-zinc-300 dark:border-zinc-700 rounded">Git / GitHub</span>
+            <span class="px-2 py-0.5 text-xs font-mono border border-zinc-300 dark:border-zinc-700 rounded">LaTeX</span>
+          </div>
+        </div>
+
+        <div class="mono-card p-5 space-y-3">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-zinc-500">Conference Attendance</h2>
+          <ul class="grid grid-cols-2 gap-x-3 gap-y-1.5 font-mono text-xs text-zinc-700 dark:text-zinc-300">
+            <li>&gt; IEEE ICIP 2025</li>
+            <li>&gt; Rising Star 2025</li>
+            <li>&gt; APSIPA ASC 2024</li>
+            <li>&gt; IEEE DSP 2023</li>
+            <li>&gt; SPIE IWAIT 2023</li>
+            <li>&gt; IEEE TENCON 2022</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Contact Footer Card -->
+      <section id="contact" class="scroll-mt-20 mono-card p-6 bg-zinc-950 dark:bg-zinc-900 text-white border-zinc-950 dark:border-zinc-600">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <h2 class="text-base font-bold text-white">Get in Touch</h2>
+            <p class="text-xs text-zinc-300 max-w-md leading-relaxed">
+              Open to research collaborations on generative modeling, Domain Transfer in Latent Space (DTLS), and efficient vision-language models.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <a href="mailto:ryanhui127@gmail.com" class="px-3.5 py-2 rounded font-mono text-xs font-semibold bg-white text-zinc-950 hover:bg-zinc-200 transition-colors inline-flex items-center gap-1.5">
+              <i data-lucide="send" class="w-3.5 h-3.5"></i>
+              <span>Email Me</span>
+            </a>
+            <button id="copySfuEmailBtn" type="button" class="px-3.5 py-2 rounded font-mono text-xs font-semibold bg-zinc-800 text-zinc-100 border border-zinc-700 hover:bg-zinc-700 transition-colors inline-flex items-center gap-1.5">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              <span>cchui@sfu.edu.hk</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Minimal Footer -->
+  <footer class="no-print border-t border-zinc-200 dark:border-zinc-800 py-6">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-mono text-zinc-500">
+      <p>&copy; 2026 Chun-Chuen Hui (Ryan) · Built as a zero-cost static site.</p>
+      <div class="flex items-center gap-4">
+        <a href="https://scholar.google.com/citations?user=HdypzzUAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-950 dark:hover:text-white">Scholar</a>
+        <a href="https://github.com/GreyCC" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-950 dark:hover:text-white">GitHub</a>
+        <a href="https://www.linkedin.com/in/chun-chuen-hui" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-950 dark:hover:text-white">LinkedIn</a>
+        <a href="https://openreview.net/profile?id=~Chun_Chuen_Hui1" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-950 dark:hover:text-white">OpenReview</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BibTeX Modal -->
+  <div id="bibtexModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-zinc-950/60 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="bibtexModalTitle">
+    <div class="w-full max-w-xl mono-card overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-zinc-200 dark:border-zinc-800">
+        <h3 id="bibtexModalTitle" class="font-mono font-bold text-sm">BibTeX Citation</h3>
+        <button id="closeBibtexBtn" type="button" aria-label="Close BibTeX modal" class="p-1 rounded hover:bg-zinc-100 dark:hover:bg-zinc-800">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="p-5 space-y-4">
+        <pre id="bibtexContent" class="p-3.5 rounded border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 text-xs font-mono overflow-x-auto whitespace-pre-wrap leading-relaxed"></pre>
+        <div class="flex justify-end">
+          <button id="copyBibtexBtn" type="button" class="mono-btn px-4 py-2 text-xs font-semibold bg-zinc-950 text-white dark:bg-zinc-100 dark:text-zinc-950 inline-flex items-center gap-1.5">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span>Copy BibTeX</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite" class="no-print fixed bottom-5 right-5 z-50 translate-y-4 opacity-0 pointer-events-none transition-all duration-200 px-4 py-2 rounded border border-zinc-900 dark:border-zinc-100 bg-zinc-950 dark:bg-zinc-100 text-white dark:text-zinc-950 font-mono text-xs font-semibold shadow-lg">
+    <span id="toastMessage">Copied</span>
+  </div>
+
+  <script>
+    const PUBLICATIONS = [
+      {
+        id: 'ntire2026',
+        title: 'Low Light Image Enhancement Challenge at NTIRE 2026',
+        authors: 'G. Ciubotariu, A. Rehman, F. A. Dharejo, R. A. Naqvi, M. V. Conde, R. Timofte, ..., Chun-Chuen Hui, et al.',
+        venue: 'arXiv preprint arXiv:2604.17669',
+        year: 2026,
+        citations: 46,
+        firstAuthor: false,
+        categories: ['vision'],
+        links: [{ label: 'arXiv', url: 'https://arxiv.org/abs/2604.17669' }],
+        bibtex: `@article{ciubotariu2026ntire,\n  title={Low Light Image Enhancement Challenge at NTIRE 2026},\n  author={Ciubotariu, George and Rehman, Abdur and Dharejo, Fayaz Ali and Naqvi, Rizwan Ali and Conde, Marcos V. and Timofte, Radu and Hui, Chun-Chuen and others},\n  journal={arXiv preprint arXiv:2604.17669},\n  year={2026}\n}`
+      },
+      {
+        id: 'icip2025',
+        title: 'Domain Transfer Generative Model for New Face Generation',
+        authors: 'Chun-Chuen Hui, Wan-Chi Siu, and H. Anthony Chan',
+        venue: 'IEEE International Conference on Image Processing (ICIP), pp. 1978–1983, Anchorage, Alaska, USA',
+        year: 2025,
+        citations: 0,
+        firstAuthor: true,
+        categories: ['generative', 'vision'],
+        links: [
+          { label: 'ICIP 2025', url: 'https://cmsworkshops.com/ICIP2025/view_paper.php?PaperNum=2387' },
+          { label: 'SFU Highlight', url: 'https://www.sfu.edu.hk/en/research/research-highlights/computing-and-information-sciences/image-generative-model-breaking-away-from-denoising-in-diffusion-like-environment/index.html' }
+        ],
+        bibtex: `@inproceedings{hui2025dtgm,\n  title={Domain Transfer Generative Model for New Face Generation},\n  author={Hui, Chun-Chuen and Siu, Wan-Chi and Chan, H. Anthony},\n  booktitle={2025 IEEE International Conference on Image Processing (ICIP)},\n  pages={1978--1983},\n  year={2025}\n}`
+      },
+      {
+        id: 'tryeng2025',
+        title: 'TRY Engineering 2025: Proceedings',
+        authors: 'Wan-Chi Siu and Chun-Chuen Hui',
+        venue: 'Saint Francis University, Hong Kong',
+        year: 2025,
+        citations: 0,
+        firstAuthor: false,
+        categories: ['vision'],
+        links: [{ label: 'Google Scholar', url: 'https://scholar.google.com/citations?user=HdypzzUAAAAJ&hl=en' }],
+        bibtex: `@proceedings{siu2025tryengineering,\n  title={TRY Engineering 2025: Proceedings},\n  editor={Siu, Wan-Chi and Hui, Chun-Chuen},\n  publisher={Saint Francis University},\n  year={2025}\n}`
+      },
+      {
+        id: 'apsipa2024',
+        title: 'New Approach on Smiling Faces with Domain Transfer in Latent Space',
+        authors: 'Felix Ming-Fei Duan, Wan-Chi Siu, and Chun-Chuen Hui',
+        venue: 'APSIPA Annual Summit and Conference (APSIPA ASC), pp. 1–5, Macau, China',
+        year: 2024,
+        citations: 2,
+        firstAuthor: false,
+        categories: ['generative', 'vision'],
+        links: [{ label: 'DBLP', url: 'https://dblp.org/rec/conf/apsipa/DuanSH24' }],
+        bibtex: `@inproceedings{duan2024smiling,\n  title={New approach on Smiling faces with Domain Transfer in Latent Space},\n  author={Duan, Felix Ming-Fei and Siu, Wan-Chi and Hui, Chun-Chuen},\n  booktitle={2024 APSIPA Annual Summit and Conference (APSIPA ASC)},\n  pages={1--5},\n  year={2024}\n}`
+      },
+      {
+        id: 'dtls2023',
+        title: 'Domain Transfer in Latent Space (DTLS) Wins on Image Super-Resolution — A Non-Denoising Model',
+        authors: 'Chun-Chuen Hui, Wan-Chi Siu, and Ngai-Fong Law',
+        venue: 'arXiv preprint arXiv:2311.02358',
+        year: 2023,
+        citations: 7,
+        firstAuthor: true,
+        categories: ['generative', 'vision'],
+        links: [
+          { label: 'arXiv', url: 'https://arxiv.org/abs/2311.02358' },
+          { label: 'GitHub Code', url: 'https://github.com/GreyCC/DTLS' }
+        ],
+        bibtex: `@article{hui2023dtls,\n  title={Domain Transfer in Latent Space (DTLS) Wins on Image Super-Resolution -- A Non-Denoising Model},\n  author={Hui, Chun-Chuen and Siu, Wan-Chi and Law, Ngai-Fong},\n  journal={arXiv preprint arXiv:2311.02358},\n  year={2023}\n}`
+      },
+      {
+        id: 'dsp2023',
+        title: 'Intelligent Painter: New Masking Strategy and Self-Referencing with Resampling',
+        authors: 'Chun-Chuen Hui, Wan-Chi Siu, Ngai-Fong Law, and H. Anthony Chan',
+        venue: '24th International Conference on Digital Signal Processing (DSP), pp. 1–5, Rhodes, Greece',
+        year: 2023,
+        citations: 7,
+        firstAuthor: true,
+        categories: ['generative', 'vision'],
+        links: [{ label: 'OpenReview', url: 'https://openreview.net/profile?id=~Chun_Chuen_Hui1' }],
+        bibtex: `@inproceedings{hui2023intelligent,\n  title={Intelligent Painter: New Masking Strategy and Self-Referencing with Resampling},\n  author={Hui, Chun-Chuen and Siu, Wan-Chi and Law, Ngai-Fong and Chan, H. Anthony},\n  booktitle={2023 24th International Conference on Digital Signal Processing (DSP)},\n  pages={1--5},\n  year={2023}\n}`
+      },
+      {
+        id: 'iwait2023',
+        title: 'On the Completion of Automatic Football Game Commentary System with Deep Learning',
+        authors: 'Wan-Chi Siu, H. Anthony Chan, Sin-Wai Chan, Wing-Ho Cheng, Bi-Cheng Yang, Cheuk-Yiu Chan, Chun-Chuen Hui, and Ridwan Salahudeen',
+        venue: 'International Workshop on Advanced Imaging Technology (IWAIT), Proc. SPIE Vol. 12592, pp. 88–93, Jeju, South Korea',
+        year: 2023,
+        citations: 2,
+        firstAuthor: false,
+        categories: ['sports'],
+        links: [{ label: 'SPIE', url: 'https://www.spiedigitallibrary.org/conference-proceedings-of-spie/12592/125920H/On-the-completion-of-automatic-football-game-commentary-system-with/10.1117/12.2668398.full' }],
+        bibtex: `@inproceedings{siu2023football,\n  title={On the completion of automatic football game commentary system with deep learning},\n  author={Siu, Wan-Chi and Chan, H. Anthony and Chan, Sin-Wai and Cheng, Wing-Ho and Yang, Bi-Cheng and Chan, Cheuk-Yiu and Hui, Chun-Chuen and Salahudeen, Ridwan},\n  booktitle={IWAIT 2023},\n  volume={12592},\n  pages={88--93},\n  year={2023}\n}`
+      },
+      {
+        id: 'tencon2022sketch',
+        title: 'Quality Photo Sketch with Improved Deep Learning Structure',
+        authors: 'Chun-Chuen Hui, Wan-Chi Siu, Wen-Xin Zhang, and H. Anthony Chan',
+        venue: 'IEEE Region 10 Conference (TENCON), pp. 1–6, Hong Kong',
+        year: 2022,
+        citations: 1,
+        firstAuthor: true,
+        categories: ['vision'],
+        links: [{ label: 'ResearchGate', url: 'https://www.researchgate.net/publication/366448016_Quality_Photo_Sketch_with_Improved_Deep_Learning_Structure' }],
+        bibtex: `@inproceedings{hui2022sketch,\n  title={Quality Photo Sketch with Improved Deep Learning Structure},\n  author={Hui, Chun-Chuen and Siu, Wan-Chi and Zhang, Wen-Xin and Chan, H. Anthony},\n  booktitle={IEEE TENCON 2022},\n  pages={1--6},\n  year={2022}\n}`
+      },
+      {
+        id: 'tencon2022soccer',
+        title: 'To Start Automatic Commentary of Soccer Game with Mixed Spatial and Temporal Attention',
+        authors: 'Cheuk-Yiu Chan, Chun-Chuen Hui, Wan-Chi Siu, Sin-Wai Chan, and H. Anthony Chan',
+        venue: 'IEEE Region 10 Conference (TENCON), pp. 1–6, Hong Kong',
+        year: 2022,
+        citations: 6,
+        firstAuthor: false,
+        categories: ['sports'],
+        links: [{ label: 'ResearchGate', url: 'https://www.researchgate.net/publication/366455898_To_Start_Automatic_Commentary_of_Soccer_Game_with_Mixed_Spatial_and_Temporal_Attention' }],
+        bibtex: `@inproceedings{chan2022soccer,\n  title={To Start Automatic Commentary of Soccer Game with Mixed Spatial and Temporal Attention},\n  author={Chan, Cheuk-Yiu and Hui, Chun-Chuen and Siu, Wan-Chi and Chan, Sin-Wai and Chan, H. Anthony},\n  booktitle={IEEE TENCON 2022},\n  pages={1--6},\n  year={2022}\n}`
+      },
+      {
+        id: 'soccernet2022',
+        title: 'SoccerNet 2022 Challenges Results',
+        authors: 'Silvio Giancola, Anthony Cioppa, Adrien Deliège, ..., Chun-Chuen Hui, et al.',
+        venue: '5th International ACM Workshop on Multimedia Content Analysis in Sports (MMSports), pp. 75–86',
+        year: 2022,
+        citations: 73,
+        firstAuthor: false,
+        categories: ['sports'],
+        links: [{ label: 'arXiv', url: 'https://arxiv.org/abs/2210.02365' }],
+        bibtex: `@inproceedings{giancola2022soccernet,\n  title={SoccerNet 2022 challenges results},\n  author={Giancola, Silvio and Cioppa, Anthony and Deliège, Adrien and Hui, Chun-Chuen and others},\n  booktitle={ACM MMSports 2022},\n  pages={75--86},\n  year={2022}\n}`
+      }
+    ];
+
+    const state = {
+      filter: 'all',
+      search: '',
+      sort: 'year-desc',
+      theme: 'light'
+    };
+
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      const m = document.getElementById('toastMessage');
+      if (!t || !m) return;
+      m.textContent = msg;
+      t.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+      t.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        t.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+        t.classList.remove('opacity-100', 'translate-y-0');
+      }, 2200);
+    }
+
+    function copyText(text, msg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
+      } else {
+        fallbackCopy(text, msg);
+      }
+    }
+
+    function fallbackCopy(text, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(msg);
+      } catch (e) {
+        showToast('Copy failed');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function boldSelf(str) {
+      return str.replace(/Chun-Chuen Hui/g, '<strong class="text-zinc-950 dark:text-white font-semibold underline decoration-zinc-400 underline-offset-2">Chun-Chuen Hui</strong>');
+    }
+
+    function renderPublications() {
+      const container = document.getElementById('publicationsList');
+      const badge = document.getElementById('pubCountBadge');
+      if (!container) return;
+
+      const q = state.search.trim().toLowerCase();
+      const filtered = PUBLICATIONS.filter(p => {
+        const matchCat = state.filter === 'all' || (state.filter === 'first-author' && p.firstAuthor) || p.categories.includes(state.filter);
+        const matchQ = !q || p.title.toLowerCase().includes(q) || p.authors.toLowerCase().includes(q) || p.venue.toLowerCase().includes(q) || String(p.year).includes(q);
+        return matchCat && matchQ;
+      }).sort((a, b) => state.sort === 'citations-desc' ? (b.citations - a.citations || b.year - a.year) : (b.year - a.year || b.citations - a.citations));
+
+      if (badge) badge.textContent = String(filtered.length);
+
+      if (filtered.length === 0) {
+        container.innerHTML = '<div class="py-8 text-center font-mono text-xs text-zinc-500">No publications match your filter.</div>';
+        return;
+      }
+
+      container.innerHTML = filtered.map(p => {
+        const links = p.links.map(l => `<a href="${l.url}" target="_blank" rel="noopener noreferrer" class="font-mono text-[11px] font-medium underline underline-offset-2 text-zinc-800 dark:text-zinc-200 hover:opacity-70">[${l.label}]</a>`).join('');
+        const firstBadge = p.firstAuthor ? '<span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded bg-zinc-950 text-white dark:bg-zinc-100 dark:text-zinc-950">1st Author</span>' : '';
+        const citeBadge = p.citations > 0 ? `<span class="font-mono text-[10px] font-medium px-1.5 py-0.5 rounded border border-zinc-300 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300">Cited: ${p.citations}</span>` : '';
+        return `
+          <article class="pub-row py-4 px-2 -mx-2 rounded hover:bg-zinc-50 dark:hover:bg-zinc-900/70 space-y-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="font-mono text-xs font-bold text-zinc-900 dark:text-zinc-100">[${p.year}]</span>
+                ${firstBadge}
+                ${citeBadge}
+              </div>
+              <button type="button" data-bibtex-id="${p.id}" class="bibtex-btn no-print font-mono text-[11px] px-2 py-0.5 rounded border border-zinc-300 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300 hover:border-zinc-900 dark:hover:border-zinc-300 hover:text-zinc-950 dark:hover:text-white transition-colors">BibTeX</button>
+            </div>
+            <h3 class="text-sm font-bold text-zinc-950 dark:text-white leading-snug">${p.title}</h3>
+            <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">${boldSelf(p.authors)}</p>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+              <p class="text-xs text-zinc-500 dark:text-zinc-400 italic">${p.venue}</p>
+              <div class="flex items-center gap-2.5">${links}</div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function applyTheme(theme) {
+      state.theme = theme;
+      document.documentElement.classList.toggle('dark', theme === 'dark');
+      try { localStorage.setItem('ryan_cv_theme', theme); } catch (e) {}
+    }
+
+    function updateScrollProgress() {
+      const bar = document.getElementById('scrollProgressBar');
+      if (!bar) return;
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      bar.style.width = pct + '%';
+    }
+
+    function initApp() {
+      try {
+        const stored = localStorage.getItem('ryan_cv_theme');
+        if (stored === 'dark' || stored === 'light') state.theme = stored;
+      } catch (e) {}
+
+      applyTheme(state.theme);
+      renderPublications();
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+
+      window.addEventListener('scroll', updateScrollProgress, { passive: true });
+      updateScrollProgress();
+
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+      });
+
+      document.getElementById('printCvBtn').addEventListener('click', () => window.print());
+
+      const mobileBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      mobileBtn.addEventListener('click', () => {
+        const hidden = mobileMenu.classList.toggle('hidden');
+        mobileBtn.setAttribute('aria-expanded', String(!hidden));
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach(a => {
+        a.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          mobileBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      document.getElementById('pubSearchInput').addEventListener('input', (e) => {
+        state.search = e.target.value;
+        renderPublications();
+      });
+
+      document.getElementById('pubSortSelect').addEventListener('change', (e) => {
+        state.sort = e.target.value;
+        renderPublications();
+      });
+
+      document.getElementById('pubFilterGroup').addEventListener('click', (e) => {
+        const btn = e.target.closest('.pub-filter-btn');
+        if (!btn) return;
+        state.filter = btn.getAttribute('data-filter');
+        document.querySelectorAll('.pub-filter-btn').forEach(b => {
+          const active = b.getAttribute('data-filter') === state.filter;
+          b.className = active
+            ? 'pub-filter-btn mono-btn px-2.5 py-1 text-[11px] font-semibold bg-zinc-950 text-white dark:bg-zinc-100 dark:text-zinc-950'
+            : 'pub-filter-btn mono-btn px-2.5 py-1 text-[11px] font-semibold bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800';
+        });
+        renderPublications();
+      });
+
+      document.getElementById('publicationsList').addEventListener('click', (e) => {
+        const btn = e.target.closest('.bibtex-btn');
+        if (!btn) return;
+        const pub = PUBLICATIONS.find(p => p.id === btn.getAttribute('data-bibtex-id'));
+        if (pub) {
+          document.getElementById('bibtexContent').textContent = pub.bibtex;
+          document.getElementById('bibtexModal').classList.remove('hidden');
+        }
+      });
+
+      document.getElementById('closeBibtexBtn').addEventListener('click', () => {
+        document.getElementById('bibtexModal').classList.add('hidden');
+      });
+      document.getElementById('bibtexModal').addEventListener('click', (e) => {
+        if (e.target.id === 'bibtexModal') document.getElementById('bibtexModal').classList.add('hidden');
+      });
+      document.getElementById('copyBibtexBtn').addEventListener('click', () => {
+        copyText(document.getElementById('bibtexContent').textContent, 'BibTeX copied');
+      });
+
+      document.getElementById('copyEmailHeroBtn').addEventListener('click', () => {
+        copyText('ryanhui127@gmail.com', 'Copied ryanhui127@gmail.com');
+      });
+      document.getElementById('copySfuEmailBtn').addEventListener('click', () => {
+        copyText('cchui@sfu.edu.hk', 'Copied cchui@sfu.edu.hk');
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          document.getElementById('bibtexModal').classList.add('hidden');
+        }
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
